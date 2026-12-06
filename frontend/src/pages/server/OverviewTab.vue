@@ -112,7 +112,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useQuasar } from 'quasar';
+import { copyToClipboard, useQuasar } from 'quasar';
 import { useServerDetail } from '@/composables/useServerDetail';
 import { meterColor } from '@/composables/useServerStatus';
 
@@ -145,8 +145,14 @@ const heapTooltip = computed(
     'The lighter mark is the Java heap inside the container memory limit.',
 );
 
+// copyToClipboard falls back to execCommand('copy') where navigator.clipboard
+// is missing — i.e. whenever the panel is served over plain HTTP.
 async function copy(text: string) {
-  await navigator.clipboard.writeText(text);
-  $q.notify({ type: 'positive', message: 'Copied.' });
+  try {
+    await copyToClipboard(text);
+    $q.notify({ type: 'positive', message: 'Copied.' });
+  } catch {
+    $q.notify({ type: 'negative', message: 'Could not copy to the clipboard.' });
+  }
 }
 </script>

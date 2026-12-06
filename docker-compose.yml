@@ -15,7 +15,7 @@
 # container-local ones.
 services:
   panel:
-    image: ghcr.io/leocov-dev/craft-on-whales:latest
+    image: s100248/mc-server-manager:latest
     container_name: craft-on-whales
     restart: unless-stopped
     ports:

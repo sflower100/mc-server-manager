@@ -116,6 +116,7 @@ watch(
 <style scoped>
 .console-card {
   background: #000;
+  color: #e5e5e5;
 }
 .console-output {
   height: 480px;

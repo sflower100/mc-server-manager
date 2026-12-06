@@ -109,52 +109,99 @@
   --color-stone-950: #0e1113;
 
   --font-pixel: 'Press Start 2P', 'Courier New', monospace;
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'IBM Plex Sans', Roboto, 'Noto Sans TC',
+    'PingFang TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, Menlo, monospace;
 
-  // ---- Elevation: three shadow levels mapped to meaning ----
-  --shadow-raised: 0 1px 2px rgb(14 17 19 / 0.07), 0 1px 1px rgb(14 17 19 / 0.05);
-  --shadow-overlay: 0 8px 24px rgb(14 17 19 / 0.18), 0 2px 6px rgb(14 17 19 / 0.1);
-  --shadow-modal: 0 16px 48px rgb(14 17 19 / 0.3), 0 4px 12px rgb(14 17 19 / 0.15);
+  // ---- Elevation: flat by default; only floating layers (menus, dialogs) ----
+  --shadow-raised: none;
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08);
 
-  // ---- Semantic tokens (dark values — the default) ----
-  --color-canvas: var(--color-stone-950);
-  --color-surface: var(--color-stone-925);
-  --color-raised: var(--color-stone-900);
-  --color-inset: var(--color-stone-850);
-  --color-line: var(--color-stone-800);
-  --color-line-strong: var(--color-stone-700);
-  --color-ink: var(--color-stone-50);
-  --color-ink-soft: var(--color-stone-300);
-  --color-ink-faint: var(--color-stone-400);
+  // ---- Semantic tokens (dark values — the default; canvas #121212) ----
+  --color-canvas: #121212;
+  --color-surface: #1b1b1b;
+  --color-raised: #1f1f1f;
+  --color-inset: #242424;
+  --color-hover: rgb(255 255 255 / 0.05);
+  --color-line: #2b2b2b;
+  --color-line-strong: #3d3d3d;
+  --color-ink: #ededed;
+  --color-ink-soft: #b4b4b4;
+  --color-ink-faint: #8f8f8f;
 
-  --color-link: var(--color-ocean-300);
-  --color-ok: var(--color-grass-400);
-  --color-warn: var(--color-gold-400);
-  --color-danger: var(--color-redstone-400);
+  --color-link: #6ea8ff;
+  --color-ok: #4cc472;
+  --color-warn: #f2a93b;
+  --color-danger: #ff6b6b;
+}
+
+// Quasar's own brand variables, re-pointed for the #121212 canvas so stock
+// components (buttons, toggles, badges, progress) stay legible in dark. Scoped
+// with :not() so it outranks Quasar's own :root declarations regardless of
+// stylesheet order; the light values are restored in the block below.
+:root:not([data-theme='light']) {
+  --q-primary: #4b8eff;
+  --q-secondary: #8f8f8f;
+  --q-accent: #f6821f;
+  --q-positive: #3fb766;
+  --q-negative: #f2555a;
+  --q-info: #4b8eff;
+  --q-warning: #f2a93b;
+  --q-dark: #1b1b1b;
+  --q-dark-page: #121212;
 }
 
 :root[data-theme='light'] {
-  --color-canvas: var(--color-stone-50);
-  --color-surface: #ffffff;
-  --color-raised: var(--color-stone-25);
-  --color-inset: var(--color-stone-100);
-  --color-line: var(--color-stone-200);
-  --color-line-strong: var(--color-stone-300);
-  --color-ink: var(--color-stone-900);
-  --color-ink-soft: var(--color-stone-700);
-  --color-ink-faint: var(--color-stone-600);
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.06);
+  --shadow-modal: 0 24px 64px rgb(0 0 0 / 0.16), 0 0 0 1px rgb(0 0 0 / 0.06);
 
-  --color-link: var(--color-ocean-600);
-  --color-ok: var(--color-grass-700);
-  --color-warn: var(--color-gold-700);
-  --color-danger: var(--color-redstone-700);
+  --color-canvas: #f7f7f8;
+  --color-surface: #ffffff;
+  --color-raised: #fafafa;
+  --color-inset: #f2f2f3;
+  --color-hover: rgb(0 0 0 / 0.04);
+  --color-line: #e5e5e5;
+  --color-line-strong: #d4d4d4;
+  --color-ink: #1f1f1f;
+  --color-ink-soft: #4d4d4d;
+  --color-ink-faint: #707070;
+
+  --color-link: #0051c3;
+  --color-ok: #1e8a3e;
+  --color-warn: #a35400;
+  --color-danger: #c81e2a;
+
+  --q-primary: #0051c3;
+  --q-secondary: #595959;
+  --q-accent: #f6821f;
+  --q-positive: #1e8a3e;
+  --q-negative: #d0202e;
+  --q-info: #0051c3;
+  --q-warning: #e8930c;
 }
 
-body {
+// ---------------------------------------------------------------------------
+// Base
+// ---------------------------------------------------------------------------
+
+body,
+body.body--dark {
   background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--q-primary) 30%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
 }
 
 // Underlines follow the theme's link blue (dark/light variants) instead of
@@ -162,11 +209,12 @@ body {
 // already drawn; Quasar's own buttons/items still set text-decoration: none.
 a {
   text-decoration-color: var(--color-link);
+  text-underline-offset: 2px;
 }
 
-// Inline text links: Quasar's text-primary (ocean-500) is too dark on the dark
-// canvas and unclassed anchors fall back to the browser's default blue. Use the
-// theme's link shade for both. !important matches Quasar's own text-* helpers.
+// Inline text links: unclassed anchors fall back to the browser's default
+// blue. Use the theme's link shade for both. !important matches Quasar's own
+// text-* helpers.
 a.text-primary,
 a:not([class]) {
   color: var(--color-link) !important;
@@ -181,4 +229,204 @@ html[data-theme='dark'] input[type='number'] {
 }
 html[data-theme='light'] input[type='number'] {
   color-scheme: light;
+}
+
+// ---------------------------------------------------------------------------
+// Minimal skin for stock Quasar components: flat surfaces, hairline borders,
+// sentence-case buttons. Colours come from the semantic tokens above so both
+// themes follow the data-theme toggle.
+// ---------------------------------------------------------------------------
+
+// Page frame: comfortable gutters and a readable max width on big screens.
+.q-page-container .q-page {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .q-page.q-pa-md {
+    padding: 28px 32px;
+  }
+}
+
+// Layout chrome
+.q-header,
+.q-drawer,
+.q-drawer--dark {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.q-header--bordered {
+  border-bottom: 1px solid var(--color-line);
+}
+.q-drawer--bordered.q-drawer--left {
+  border-right: 1px solid var(--color-line);
+}
+
+// Cards: flat, 1px border, 8px radius
+.q-card,
+.q-card--dark {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: none;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+}
+.q-card--bordered {
+  border-color: var(--color-line);
+}
+.q-card .q-card {
+  background: var(--color-raised);
+}
+.q-dialog .q-card {
+  box-shadow: var(--shadow-modal);
+}
+
+.q-separator,
+.q-separator--dark {
+  background: var(--color-line);
+}
+
+// Buttons: no uppercase, no elevation
+.q-btn {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.q-btn--outline:not([class*='text-']):before {
+  border-color: var(--color-line-strong);
+}
+.q-btn--outline:not([class*='text-']) {
+  color: var(--color-ink);
+}
+
+// Captions & secondary text
+.q-item__label--caption,
+.q-item--dark .q-item__label--caption {
+  color: var(--color-ink-faint);
+}
+.text-caption {
+  letter-spacing: 0;
+}
+
+// Floating layers
+.q-menu,
+.q-menu--dark {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-overlay);
+  border-radius: 8px;
+}
+.q-tooltip {
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+// Form fields
+.q-field--outlined .q-field__control {
+  border-radius: 6px;
+}
+.q-field--outlined .q-field__control:before,
+.q-field--outlined.q-field--dark .q-field__control:before {
+  border-color: var(--color-line-strong);
+}
+.q-field--outlined:hover .q-field__control:before,
+.q-field--outlined.q-field--dark:hover .q-field__control:before {
+  border-color: var(--color-ink-faint);
+}
+.q-field--standard .q-field__control:before,
+.q-field--standard.q-field--dark .q-field__control:before {
+  border-bottom-color: var(--color-line-strong);
+}
+
+// Tabs
+.q-tabs {
+  color: var(--color-ink-soft);
+}
+.q-tab {
+  text-transform: none;
+}
+.q-tab__label {
+  font-weight: 500;
+}
+
+// Tables
+.q-table__card,
+.q-table__card.q-table--dark {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+.q-table thead,
+.q-table tr,
+.q-table th,
+.q-table td {
+  border-color: var(--color-line) !important;
+}
+.q-table th {
+  color: var(--color-ink-faint);
+  font-weight: 500;
+}
+
+// Banners: neutral by default, tinted (not solid) for status colours.
+.q-banner,
+.q-banner--dark {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+}
+@each $c in info, warning, positive, negative, primary {
+  .q-banner.q-banner.bg-#{$c} {
+    background: color-mix(in srgb, var(--q-#{$c}) 10%, var(--color-surface)) !important;
+    border-color: color-mix(in srgb, var(--q-#{$c}) 40%, transparent);
+    color: var(--color-ink) !important;
+  }
+}
+
+// Links inside tinted banners use the theme link colour, whatever text-*
+// helper the banner itself carries.
+.q-banner.q-banner[class*='bg-'] a {
+  color: var(--color-link) !important;
+}
+
+// Badges: small square-ish labels; rounded dots keep their shape.
+.q-badge:not(.q-badge--rounded) {
+  border-radius: 4px;
+  font-weight: 500;
+  padding: 3px 6px;
+}
+
+// Chips: neutral pills
+.q-chip {
+  border-radius: 4px;
+}
+
+// Progress bars: neutral track in both themes.
+.q-linear-progress__track {
+  background: var(--color-line) !important;
+  opacity: 1 !important;
+}
+
+// Lists: hover tint follows the theme. Matches Quasar's own
+// `body.desktop .q-hoverable:hover > .q-focus-helper` specificity and wins on
+// order; its currentColor pseudo-element overlays are switched off.
+body.desktop .q-item.q-item--clickable:hover > .q-focus-helper {
+  background: var(--color-hover);
+  opacity: 1;
+}
+body.desktop .q-item.q-item--clickable:hover > .q-focus-helper:before,
+body.desktop .q-item.q-item--clickable:hover > .q-focus-helper:after {
+  opacity: 0;
+}
+
+// Quasar's warning hue is too light for text on white; status text in the
+// light theme uses the darker --color-warn token instead.
+:root[data-theme='light'] .text-warning {
+  color: var(--color-warn) !important;
+}
+
+// The world-transfer banner sits outside q-page; keep it aligned with the
+// page's max width.
+.transfer-indicator {
+  max-width: 1440px;
+  margin-inline: auto;
 }

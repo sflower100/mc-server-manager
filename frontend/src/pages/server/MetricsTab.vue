@@ -205,6 +205,11 @@ const statStrip = computed(() => {
   ];
 });
 
+// Axis/grid colours follow the theme tokens in app.scss.
+function cssVar(name: string, fallback: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
+
 function makeChart(
   canvas: HTMLCanvasElement,
   chartLabels: string[],
@@ -221,7 +226,8 @@ function makeChart(
           label,
           data: [],
           borderColor: color,
-          backgroundColor: `${color}33`,
+          backgroundColor: `${color}1f`,
+          borderWidth: 1.5,
           fill: true,
           tension: 0.3,
           pointRadius: 0,
@@ -233,7 +239,13 @@ function makeChart(
       responsive: true,
       scales: {
         x: { display: false },
-        y: yMax ? { beginAtZero: true, suggestedMax: yMax } : { beginAtZero: true },
+        y: {
+          beginAtZero: true,
+          ...(yMax ? { suggestedMax: yMax } : {}),
+          border: { display: false },
+          grid: { color: cssVar('--color-line', '#2b2b2b') },
+          ticks: { color: cssVar('--color-ink-faint', '#8f8f8f'), maxTicksLimit: 5 },
+        },
       },
       plugins: { legend: { display: false } },
     },
@@ -259,8 +271,8 @@ function startLive() {
   if (!s || socket) return;
   socket = useStatsSocket(s.id);
   const live = socket;
-  if (cpuCanvas.value) cpuChart = makeChart(cpuCanvas.value, labels, 'CPU %', '#3fa62b');
-  if (memCanvas.value) memChart = makeChart(memCanvas.value, labels, 'Memory MB', '#21a7ab');
+  if (cpuCanvas.value) cpuChart = makeChart(cpuCanvas.value, labels, 'CPU %', '#3b82f6');
+  if (memCanvas.value) memChart = makeChart(memCanvas.value, labels, 'Memory MB', '#f6821f');
   if (tpsCanvas.value) tpsChart = makeChart(tpsCanvas.value, tpsLabels, 'TPS', '#e0a526', 20);
 
   stopWatchingSocket.push(

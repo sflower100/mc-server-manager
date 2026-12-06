@@ -2,7 +2,7 @@
   "name": "craft-on-whales-frontend",
   "version": "0.0.1",
   "description": "Minecraft Server Manager — Vue 3 + Quasar frontend",
-  "productName": "Craft on Whales",
+  "productName": "MC Server Manager",
   "author": "anefzaoui",
   "type": "module",
   "private": true,

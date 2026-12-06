@@ -128,7 +128,7 @@
 
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue';
-import { useQuasar } from 'quasar';
+import { copyToClipboard, useQuasar } from 'quasar';
 import { apiTokensApi, type ApiTokenSummary } from '@/api/apiTokens';
 import { serversApi } from '@/api/servers';
 import PageHeader from '@/components/PageHeader.vue';
@@ -236,7 +236,7 @@ async function revoke(t: ApiTokenSummary) {
 
 async function copyToken() {
   try {
-    await navigator.clipboard.writeText(rawToken.value);
+    await copyToClipboard(rawToken.value);
     $q.notify({ type: 'positive', message: 'Copied.' });
   } catch {
     // clipboard API unavailable — the field is still selectable/readable

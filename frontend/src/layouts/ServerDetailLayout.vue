@@ -10,7 +10,7 @@
           <img :src="iconSrc(server.icon)" :alt="server.name" />
         </q-avatar>
         <div class="col min-width-0">
-          <div class="text-h6 ellipsis">{{ server.name }}</div>
+          <div class="text-h6 ellipsis" translate="no">{{ server.name }}</div>
           <div class="text-caption" :class="`text-${meta.color}`">{{ meta.label }}</div>
         </div>
         <q-btn
@@ -70,9 +70,9 @@
           class="q-mt-xs"
           :indeterminate="operation.percent === null"
           :value="(operation.percent ?? 0) / 100"
-          color="dark"
+          color="primary"
           rounded
-          size="6px"
+          size="4px"
         />
       </q-banner>
 

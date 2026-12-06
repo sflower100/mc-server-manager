@@ -34,7 +34,7 @@
 
         <div class="col-12 col-md-6">
           <q-item-label caption>Weather</q-item-label>
-          <div class="row q-gutter-xs q-mt-md">
+          <div class="row q-gutter-xs q-mt-md" data-i18n-context="weather">
             <q-btn dense outline label="Clear" :disable="!canWrite" @click="run('weather-clear')" />
             <q-btn dense outline label="Rain" :disable="!canWrite" @click="run('weather-rain')" />
             <q-btn

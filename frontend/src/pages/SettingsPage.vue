@@ -2,6 +2,26 @@
   <q-page class="q-pa-md">
     <PageHeader title="Settings" icon="settings" />
 
+    <q-card flat bordered class="q-pa-md q-mb-md">
+      <div class="row items-center q-col-gutter-md">
+        <div class="col-12 col-sm">
+          <div class="text-subtitle1">Language</div>
+          <q-item-label caption>Interface language for this browser.</q-item-label>
+        </div>
+        <div class="col-12 col-sm-auto" translate="no">
+          <q-btn-toggle
+            :model-value="locale"
+            :options="LOCALES"
+            no-caps
+            unelevated
+            toggle-color="primary"
+            class="locale-toggle"
+            @update:model-value="setLocale"
+          />
+        </div>
+      </div>
+    </q-card>
+
     <div class="row q-col-gutter-md q-mb-md">
       <div class="col-12 col-lg-6">
         <q-card flat bordered class="q-pa-md">
@@ -255,12 +275,7 @@
             </div>
           </div>
 
-          <q-banner
-            v-if="panelUpdate?.updateAvailable"
-            dense
-            rounded
-            class="bg-positive text-white q-mt-md"
-          >
+          <q-banner v-if="panelUpdate?.updateAvailable" dense rounded class="bg-positive q-mt-md">
             <template #avatar>
               <q-icon name="system_update" />
             </template>
@@ -270,7 +285,6 @@
               :href="panelUpdate.releaseUrl"
               target="_blank"
               rel="noopener"
-              class="text-white"
             >
               View the release
             </a>
@@ -312,8 +326,10 @@ import {
 } from '@/api/settings';
 import { useAuthStore } from '@/stores/auth';
 import PageHeader from '@/components/PageHeader.vue';
+import { LOCALES, currentLocale, setLocale } from '@/i18n';
 
 const $q = useQuasar();
+const locale = currentLocale();
 const auth = useAuthStore();
 
 const settings = ref<SettingsResponseData | null>(null);
@@ -513,3 +529,9 @@ async function saveLocalization() {
 
 onMounted(load);
 </script>
+
+<style scoped>
+.locale-toggle {
+  border: 1px solid var(--color-line);
+}
+</style>

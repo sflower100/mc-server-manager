@@ -3,7 +3,7 @@
     <q-stepper v-model="step" flat animated color="primary">
       <q-step :name="1" title="Welcome" icon="waving_hand">
         <div class="text-center q-mb-md">
-          <div class="text-h6">Welcome to Craft on Whales</div>
+          <div class="text-h6">Welcome to MC Server Manager</div>
           <q-item-label caption class="q-mt-sm">
             Guided setup: we'll check your system and create your admin account.
           </q-item-label>
@@ -104,7 +104,7 @@
           <q-icon name="celebration" color="positive" size="48px" />
           <div class="text-subtitle1">You're all set!</div>
           <q-item-label caption>
-            Craft on Whales is ready. Spin up your first Minecraft server whenever you like.
+            MC Server Manager is ready. Spin up your first Minecraft server whenever you like.
           </q-item-label>
         </div>
         <div class="column q-gutter-sm q-mt-md">

@@ -1,3 +1,21 @@
+# MC Server Manager
+
+> **本專案修改自 [leocov-dev/craft-on-whales](https://github.com/leocov-dev/craft-on-whales)**（MIT 授權）。
+> 這個分支的改動：
+>
+> - 極簡的介面風格（參考 Cloudflare dashboard），支援深色模式（背景 `#121212`）與淺色模式
+> - 繁體中文介面，可在「設定 → 語言」切換 English／繁體中文
+> - 新的名稱與圖示（MC Server Manager）
+> - 修正以 HTTP（非 HTTPS）連線時，複製按鈕無法複製的問題
+>
+> Docker 映像：[`s100248/mc-server-manager`](https://hub.docker.com/r/s100248/mc-server-manager)
+>
+> _This fork is based on [leocov-dev/craft-on-whales](https://github.com/leocov-dev/craft-on-whales):
+> a minimal Cloudflare-style UI with dark mode, a Traditional Chinese translation, a new name/icon,
+> and a clipboard fix for panels served over plain HTTP. Upstream README follows._
+
+---
+
 # Minecraft Server Manager
 
 > **🔄 This is a Vue 3 + NestJS rewrite** of the original

@@ -119,7 +119,7 @@
 
 <script setup lang="ts">
 import { computed, ref, onMounted } from 'vue';
-import { useQuasar } from 'quasar';
+import { copyToClipboard, useQuasar } from 'quasar';
 import {
   integrationsApi,
   type DiscordConfig,
@@ -277,7 +277,7 @@ function revokeRestartHook() {
 
 async function copyKey() {
   try {
-    await navigator.clipboard.writeText(newKey.value);
+    await copyToClipboard(newKey.value);
     $q.notify({ type: 'positive', message: 'Key copied.' });
   } catch {
     $q.notify({ type: 'negative', message: 'Copy failed — select the key and copy manually.' });
@@ -286,7 +286,7 @@ async function copyKey() {
 
 async function copyRestartUrl() {
   try {
-    await navigator.clipboard.writeText(restartUrl.value);
+    await copyToClipboard(restartUrl.value);
     $q.notify({ type: 'positive', message: 'URL copied.' });
   } catch {
     $q.notify({ type: 'negative', message: 'Copy failed — select the URL and copy manually.' });

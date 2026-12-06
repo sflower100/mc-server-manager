@@ -1,10 +1,8 @@
 <template>
   <q-card class="full-width" style="max-width: 380px">
-    <q-card-section class="column items-center q-gutter-y-sm q-pa-lg">
-      <q-avatar size="120px">
-        <img src="/icons/craft-on-whales.png" alt="Craft on Whales" style="object-fit: contain" />
-      </q-avatar>
-      <div class="text-subtitle1">Craft on Whales</div>
+    <q-card-section class="column items-center q-gutter-y-sm q-pt-lg">
+      <img src="/icons/logo.svg" alt="" width="44" height="44" />
+      <div class="text-h6">Sign in to MC Server Manager</div>
     </q-card-section>
 
     <q-card-section>

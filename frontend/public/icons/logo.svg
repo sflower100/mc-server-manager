@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MC Server Manager">
+  <rect width="64" height="64" rx="14" fill="#F6821F"/>
+  <path d="M32 13 L49.5 22.75 L32 32.5 L14.5 22.75 Z" fill="#fff"/>
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M32 13 L49.5 22.75 V41.25 L32 51 L14.5 41.25 V22.75 Z"/>
+    <path d="M32 32.5 V51"/>
+  </g>
+</svg>

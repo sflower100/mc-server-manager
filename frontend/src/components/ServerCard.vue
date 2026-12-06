@@ -1,13 +1,14 @@
 <template>
-  <q-card class="server-card" :style="{ borderTop: `3px solid ${server.accent}` }" flat bordered>
-    <q-card-section class="row no-wrap items-start q-gutter-x-sm">
-      <q-avatar size="44px" square>
+  <q-card class="server-card column" flat bordered>
+    <q-card-section class="row no-wrap items-center q-gutter-x-sm">
+      <q-avatar size="36px" square class="server-icon">
         <img :src="iconSrc(server.icon)" :alt="server.name" @error="onIconError" />
       </q-avatar>
 
       <div class="col min-width-0">
         <div class="row items-center q-gutter-x-xs">
-          <div class="text-subtitle2 ellipsis">{{ server.name }}</div>
+          <span class="accent-dot" :style="{ background: server.accent }" aria-hidden="true" />
+          <div class="server-name ellipsis" translate="no">{{ server.name }}</div>
           <q-badge v-if="server.updateAvailable" color="warning" label="update" />
           <q-badge
             v-if="server.crashesUnread"
@@ -15,18 +16,18 @@
             :label="`${server.crashesUnread} crash${server.crashesUnread === 1 ? '' : 'es'}`"
           />
         </div>
-        <q-item-label caption>
+        <q-item-label caption class="ellipsis">
           {{ server.flavor }}
           · {{ server.mcVersion }} · :{{ server.ports.game }}
         </q-item-label>
       </div>
 
       <div class="column items-end">
-        <div class="row items-center text-caption" :class="`text-${meta.color}`">
+        <div class="status-pill row items-center no-wrap">
           <q-badge
             rounded
             :color="meta.color"
-            class="q-mr-sm"
+            class="status-dot"
             :class="{ 'pulse-dot': meta.pulse }"
           />
           {{ meta.label }}
@@ -48,14 +49,14 @@
       <q-linear-progress
         :indeterminate="server.operation.percent === null"
         :value="(server.operation.percent ?? 0) / 100"
-        color="info"
+        color="primary"
         rounded
-        size="6px"
+        size="4px"
       />
     </q-card-section>
 
     <q-card-section class="q-pt-none">
-      <div class="row q-col-gutter-sm text-caption">
+      <div class="metrics row q-col-gutter-sm">
         <div class="col-4">
           <q-item-label caption>Players</q-item-label>
           <div class="text-weight-medium">
@@ -98,28 +99,22 @@
         <q-linear-progress
           :value="pctUsed(server.disk.used, server.disk.quota) / 100"
           :color="meterColor(server.disk.used, server.disk.quota)"
-          track-color="grey-9"
           rounded
-          size="6px"
+          size="4px"
         />
       </div>
 
       <div v-if="server.tags.length" class="q-mt-sm row q-gutter-xs">
-        <q-chip
-          v-for="tag in server.tags"
-          :key="tag"
-          dense
-          size="sm"
-          color="accent"
-          text-color="dark"
-          >{{ tag }}</q-chip
-        >
+        <q-chip v-for="tag in server.tags" :key="tag" dense size="sm" class="tag-chip">{{
+          tag
+        }}</q-chip>
       </div>
     </q-card-section>
 
+    <q-space />
     <q-separator />
 
-    <q-card-actions align="right">
+    <q-card-actions align="right" class="card-actions">
       <q-btn
         v-if="server.status === 'stopped' || server.status === 'crashed'"
         flat
@@ -207,8 +202,58 @@ async function run(action: LifecycleAction) {
 </script>
 
 <style scoped>
+.server-card {
+  height: 100%;
+  transition: border-color 0.15s ease;
+}
+.server-card:hover {
+  border-color: var(--color-line-strong);
+}
+.server-icon {
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-inset);
+}
 .min-width-0 {
   min-width: 0;
+}
+.accent-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+}
+.server-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.status-pill {
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--color-ink-soft);
+  white-space: nowrap;
+}
+.status-dot {
+  min-height: 7px;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+}
+.metrics .text-weight-medium {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.tag-chip {
+  background: var(--color-inset);
+  color: var(--color-ink-soft);
+  border: 1px solid var(--color-line);
+  margin: 0;
+}
+.card-actions {
+  padding: 6px 8px;
 }
 .pulse-dot {
   animation: pulse 1.6s ease-in-out infinite;

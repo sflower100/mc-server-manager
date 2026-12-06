@@ -1,5 +1,5 @@
 <template>
-  <div v-if="uploadStore.phase !== 'idle'" class="q-px-md q-pt-md">
+  <div v-if="uploadStore.phase !== 'idle'" class="transfer-indicator q-px-md q-pt-md">
     <q-banner rounded bordered :class="bannerClass">
       <template #avatar>
         <q-spinner v-if="uploadStore.phase === 'processing'" color="primary" size="2em" />

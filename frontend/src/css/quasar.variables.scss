@@ -1,31 +1,64 @@
 // Quasar Sass (& SCSS) Variables
 // --------------------------------------------------
-// To customize the look and feel of this app, you can override
-// the Sass/SCSS variables found in Quasar's source Sass/SCSS files.
+// Minimal, Cloudflare-dashboard-inspired look: neutral greys, hairline
+// borders, a single blue action colour, flat surfaces (no elevation).
+//
+// These are the *light* theme values baked in at build time. The dark theme
+// (canvas #121212) swaps the brand colours at runtime through Quasar's own
+// --q-* CSS custom properties — see the :root:not([data-theme='light']) block
+// in app.scss — so stock Quasar components follow the theme toggle.
 
-// Check documentation for full list of Quasar variables
+$primary: #0051c3; // action blue
+$secondary: #595959; // neutral
+$accent: #f6821f; // brand orange — used sparingly
 
-// Your own variables (that are declared here) and Quasar's own
-// ones will be available out of the box in your .vue/.scss/.sass files
+$dark: #1b1b1b; // raised surface (cards, drawer, menus) in dark theme
+$dark-page: #121212; // canvas in dark theme
 
-// It's highly recommended to change the default colors
-// to match your app's branding.
-// Tip: Use the "Theme Builder" on Quasar's documentation website.
+$positive: #1e8a3e;
+$negative: #d0202e;
+$info: #0051c3;
+$warning: #e8930c;
 
-// Mapped from the panel's brand palette (assets/css/input.css @theme block).
-// These 500-step values are theme-invariant — only the *text* variants of
-// link/ok/warn/danger shift between dark/light (see app.scss custom
-// properties), so stock Quasar component coloring stays constant across
-// both themes and only the CSS custom properties toggle with data-theme.
+// Hairline separators/borders everywhere (cards, drawer, header, tables).
+$separator-color: rgba(0, 0, 0, 0.09);
+$separator-dark-color: rgba(255, 255, 255, 0.09);
 
-$primary: #2161ab; // ocean-500 — the single brand accent
-$secondary: #3fa62b; // grass-500
-$accent: #6ca2e0; // ocean-300 — light accent
+// Flat: no material elevation on menus, tables, buttons.
+$menu-box-shadow:
+  0 4px 16px rgba(0, 0, 0, 0.08),
+  0 0 0 1px rgba(0, 0, 0, 0.06);
+$menu-box-shadow-dark:
+  0 4px 16px rgba(0, 0, 0, 0.5),
+  0 0 0 1px rgba(255, 255, 255, 0.08);
+$table-box-shadow: none;
+$table-box-shadow-dark: none;
+$button-shadow: none;
+$button-shadow-active: none;
 
-$dark: #1b1f23; // stone-900 (raised, dark theme)
-$dark-page: #0e1113; // stone-950 (canvas, dark theme)
+$generic-border-radius: 6px;
+$button-border-radius: 6px;
+$button-font-weight: 500;
+$button-padding: 4px 14px;
 
-$positive: #3fa62b; // grass-500
-$negative: #e5484d; // redstone-500
-$info: #2161ab; // ocean-500
-$warning: #e99417; // gold-500
+$tooltip-background: #262626;
+$tooltip-fontsize: 12px;
+
+$toolbar-min-height: 56px;
+$toolbar-title-font-size: 15px;
+
+$table-hover-background: rgba(0, 0, 0, 0.025);
+$table-dark-hover-background: rgba(255, 255, 255, 0.035);
+
+$h5: (
+  size: 1.5rem,
+  line-height: 2rem,
+  letter-spacing: -0.01em,
+  weight: 600,
+);
+$h6: (
+  size: 1.125rem,
+  line-height: 1.75rem,
+  letter-spacing: -0.005em,
+  weight: 600,
+);

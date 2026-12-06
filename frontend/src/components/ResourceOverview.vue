@@ -1,11 +1,11 @@
 <template>
-  <q-card v-if="overview" flat bordered class="q-pa-md q-mb-md">
-    <div class="text-subtitle1 q-mb-sm">Live resources</div>
+  <q-card v-if="overview" flat bordered class="resource-card q-mb-lg">
+    <div class="card-title">Live resources</div>
 
-    <div class="row q-col-gutter-md">
+    <div class="row q-col-gutter-xl">
       <div class="col-12 col-md-6">
         <div class="row justify-between text-caption">
-          <span>Memory</span>
+          <span class="metric-name">Memory</span>
           <span>
             <span class="swatch" :style="{ borderTopColor: MEM_COLOR }" />
             Servers {{ formatBytes(overview.totals.memUsedBytes) }}
@@ -14,8 +14,14 @@
             </template>
           </span>
         </div>
-        <q-linear-progress rounded size="10px" color="teal" :value="memFraction" class="q-mb-xs" />
-        <div class="row justify-between text-caption text-grey q-mb-sm">
+        <q-linear-progress
+          rounded
+          size="4px"
+          :style="{ color: MEM_COLOR }"
+          :value="memFraction"
+          class="q-my-xs"
+        />
+        <div class="row justify-between text-caption muted q-mb-sm">
           <span><span class="swatch swatch--dashed" />Host</span>
           <span>
             {{ formatBytes(overview.host.memUsedBytes) }} /
@@ -23,7 +29,7 @@
           </span>
         </div>
         <div class="chart-box"><canvas ref="memCanvas" /></div>
-        <q-list v-if="topByMem.length" dense class="q-mt-sm">
+        <q-list v-if="topByMem.length" dense class="top-list q-mt-sm">
           <q-item v-for="s in topByMem" :key="s.id" :to="`/servers/${s.id}/metrics`">
             <q-item-section>{{ s.name }}</q-item-section>
             <q-item-section side>{{ formatBytes(s.memUsedBytes) }}</q-item-section>
@@ -32,7 +38,7 @@
       </div>
       <div class="col-12 col-md-6">
         <div class="row justify-between text-caption">
-          <span>CPU (100% = one core)</span>
+          <span class="metric-name">CPU <span class="muted">(100% = one core)</span></span>
           <span>
             <span class="swatch" :style="{ borderTopColor: CPU_COLOR }" />
             Servers {{ overview.totals.cpuPct }}%
@@ -40,17 +46,17 @@
         </div>
         <q-linear-progress
           rounded
-          size="10px"
-          color="positive"
+          size="4px"
+          :style="{ color: CPU_COLOR }"
           :value="Math.min(overview.totals.cpuPct / 100, 1)"
-          class="q-mb-xs"
+          class="q-my-xs"
         />
-        <div class="row justify-between text-caption text-grey q-mb-sm">
+        <div class="row justify-between text-caption muted q-mb-sm">
           <span><span class="swatch swatch--dashed" />Host ({{ overview.host.ncpu }} cores)</span>
           <span>{{ overview.host.cpuPct }}%</span>
         </div>
         <div class="chart-box"><canvas ref="cpuCanvas" /></div>
-        <q-list v-if="topByCpu.length" dense class="q-mt-sm">
+        <q-list v-if="topByCpu.length" dense class="top-list q-mt-sm">
           <q-item v-for="s in topByCpu" :key="s.id" :to="`/servers/${s.id}/metrics`">
             <q-item-section>{{ s.name }}</q-item-section>
             <q-item-section side>{{ s.cpuPct }}%</q-item-section>
@@ -79,9 +85,11 @@ Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryS
 // Docker's one-shot stats take ~1-2 s per container, so don't poll faster.
 const POLL_MS = 5000;
 const MAX_POINTS = 60;
-const HOST_COLOR = '#9e9e9e';
-const CPU_COLOR = '#3fa62b';
-const MEM_COLOR = '#21a7ab';
+// Theme-invariant series colours: blue for CPU, orange for memory, neutral
+// grey for the host overlay — all legible on both #121212 and white.
+const HOST_COLOR = '#8f8f8f';
+const CPU_COLOR = '#3b82f6';
+const MEM_COLOR = '#f6821f';
 
 const overview = ref<ResourceOverview | null>(null);
 const cpuCanvas = ref<HTMLCanvasElement>();
@@ -96,6 +104,25 @@ let cpuChart: Chart | null = null;
 let memChart: Chart | null = null;
 let timer: ReturnType<typeof setInterval> | undefined;
 let inFlight = false;
+let themeObserver: MutationObserver | undefined;
+
+// Axis/grid colours follow the theme tokens in app.scss.
+function themeColors() {
+  const css = getComputedStyle(document.documentElement);
+  return {
+    grid: css.getPropertyValue('--color-line').trim() || '#2b2b2b',
+    tick: css.getPropertyValue('--color-ink-faint').trim() || '#8f8f8f',
+  };
+}
+
+// Chart.js bakes scale colours in at construction, so a theme flip just
+// rebuilds both charts from the buffered series.
+function rebuildCharts() {
+  cpuChart?.destroy();
+  memChart?.destroy();
+  cpuChart = cpuCanvas.value ? makeChart(cpuCanvas.value, cpuData, hostCpuData, CPU_COLOR) : null;
+  memChart = memCanvas.value ? makeChart(memCanvas.value, memData, hostMemData, MEM_COLOR) : null;
+}
 
 const memFraction = computed(() => {
   const t = overview.value?.totals;
@@ -127,7 +154,8 @@ function makeChart(canvas: HTMLCanvasElement, data: number[], hostData: number[]
           label: 'Servers',
           data: [...data],
           borderColor: color,
-          backgroundColor: `${color}33`,
+          backgroundColor: `${color}1f`,
+          borderWidth: 1.5,
           fill: true,
           tension: 0.3,
           pointRadius: 0,
@@ -136,7 +164,8 @@ function makeChart(canvas: HTMLCanvasElement, data: number[], hostData: number[]
           label: 'Host',
           data: [...hostData],
           borderColor: HOST_COLOR,
-          borderDash: [6, 4],
+          borderDash: [4, 4],
+          borderWidth: 1,
           fill: false,
           tension: 0.3,
           pointRadius: 0,
@@ -147,7 +176,15 @@ function makeChart(canvas: HTMLCanvasElement, data: number[], hostData: number[]
       animation: false,
       responsive: true,
       maintainAspectRatio: false,
-      scales: { x: { display: false }, y: { beginAtZero: true } },
+      scales: {
+        x: { display: false },
+        y: {
+          beginAtZero: true,
+          border: { display: false },
+          grid: { color: themeColors().grid },
+          ticks: { color: themeColors().tick, maxTicksLimit: 5, font: { size: 11 } },
+        },
+      },
       plugins: { legend: { display: false } },
     },
   });
@@ -197,27 +234,63 @@ async function poll() {
 onMounted(() => {
   void poll();
   timer = setInterval(() => void poll(), POLL_MS);
+  // Re-colour the axes when the header's theme toggle flips data-theme.
+  themeObserver = new MutationObserver(rebuildCharts);
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
 });
 
 onUnmounted(() => {
   if (timer) clearInterval(timer);
+  themeObserver?.disconnect();
   cpuChart?.destroy();
   memChart?.destroy();
 });
 </script>
 
 <style scoped>
+.resource-card {
+  padding: 20px;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.metric-name {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.muted {
+  color: var(--color-ink-faint);
+}
 /* Fixed height so the chart fills it; the swatches above replace a legend row. */
 .chart-box {
   position: relative;
-  height: 180px;
+  height: 160px;
+}
+.top-list {
+  border-top: 1px solid var(--color-line);
+  padding-top: 4px;
+}
+.top-list .q-item {
+  min-height: 30px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.top-list .q-item__section--side {
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 .swatch {
   display: inline-block;
-  width: 14px;
+  width: 12px;
   margin-right: 6px;
   vertical-align: middle;
-  border-top: 2px solid #9e9e9e;
+  border-top: 2px solid #8f8f8f;
 }
 .swatch--dashed {
   border-top-style: dashed;

@@ -3,7 +3,7 @@
     <PageHeader title="Files" icon="folder">
       <template #action>
         <q-btn flat dense icon="create_new_folder" label="New folder" @click="createFolder" />
-        <q-btn color="primary" icon="upload" label="Upload" @click="pickFiles" class="q-ml-sm" />
+        <q-btn color="primary" icon="upload" label="Upload" @click="pickFiles" />
         <input ref="fileInput" type="file" multiple class="hidden-input" @change="onFilesChosen" />
       </template>
     </PageHeader>
